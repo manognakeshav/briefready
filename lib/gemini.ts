@@ -77,7 +77,7 @@ export async function analyseWithGemini(input: RequestBody, caller: AbortSignal)
   const model = process.env.GEMINI_MODEL?.trim().replace(/^models\//, "") || "gemini-3.8-flash";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
   // Bound total latency, including the one optional retry.
-  const timeout = AbortSignal.timeout(45_000);
+  const timeout = AbortSignal.timeout(90_000);
   const signal = AbortSignal.any([timeout, caller]);
   let prompt = instructions;
   for (let attempt = 1; ; attempt++) {
